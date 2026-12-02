@@ -1,0 +1,9 @@
+.env
+venv/
+__pycache__/
+*.pyc
+support.db
+chroma_store/
+audio_cache/
+.pytest_cache/
+streamlit.bak

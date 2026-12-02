@@ -1,0 +1,31 @@
+# Web framework
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+pydantic>=2.8,<3
+pydantic-settings>=2.4
+
+# Database
+sqlalchemy>=2.0,<3
+
+# LLM + RAG (pinned to the 0.3 line: AgentExecutor / create_tool_calling_agent live here)
+langchain>=0.3,<0.4
+langchain-core>=0.3,<0.4
+langchain-text-splitters>=0.3,<0.4
+langchain-openai>=0.2,<0.4
+langchain-chroma>=0.1,<0.3
+chromadb>=0.5,<2
+
+# Security / utilities
+python-jose[cryptography]>=3.3
+httpx>=0.27
+tzdata
+
+# Voice (free text-to-speech)
+edge-tts>=6.1
+
+# Frontend
+streamlit>=1.38
+requests>=2.31
+
+# Testing
+pytest>=8.0

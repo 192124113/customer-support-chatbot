@@ -1,0 +1,93 @@
+{
+  "customers": [
+    {"id": "CUST001", "name": "Priya Sharma", "email": "priya@example.com", "phone": "+91-90000-00001", "password": "password123"},
+    {"id": "CUST002", "name": "Rahul Verma", "email": "rahul@example.com", "phone": "+91-90000-00002", "password": "password123"}
+  ],
+  "orders": [
+    {
+      "id": "ORD1001", "customer_id": "CUST001", "status": "OUT_FOR_DELIVERY",
+      "total_amount": 2499, "address": "12 Lake View Road, Anna Nagar, Chennai 600040",
+      "placed_hours_ago": 60, "eta_start_in_hours": 1, "eta_end_in_hours": 3,
+      "items": [{"name": "Wireless Headphones", "qty": 1, "price": 2499}],
+      "payment": {"method": "UPI", "status": "PAID", "paid_hours_ago": 60},
+      "shipment": {
+        "carrier": "SwiftShip", "tracking_number": "SS778899001", "status": "OUT_FOR_DELIVERY",
+        "events": [
+          {"hours_ago": 52, "location": "Mumbai Warehouse", "description": "Shipment picked up"},
+          {"hours_ago": 36, "location": "Mumbai Hub", "description": "Departed origin hub"},
+          {"hours_ago": 20, "location": "Chennai Hub", "description": "Arrived at Chennai sorting hub"},
+          {"hours_ago": 6, "location": "Chennai Hub", "description": "Departed sorting hub"},
+          {"hours_ago": 2, "location": "Anna Nagar Delivery Centre", "description": "Out for delivery"}
+        ]
+      }
+    },
+    {
+      "id": "ORD1002", "customer_id": "CUST001", "status": "IN_TRANSIT",
+      "total_amount": 3999, "address": "12 Lake View Road, Anna Nagar, Chennai 600040",
+      "placed_hours_ago": 120, "eta_start_in_hours": -30, "eta_end_in_hours": -24,
+      "items": [{"name": "Running Shoes", "qty": 1, "price": 3999}],
+      "payment": {"method": "CARD", "status": "PAID", "paid_hours_ago": 120},
+      "shipment": {
+        "carrier": "SwiftShip", "tracking_number": "SS778899002", "status": "IN_TRANSIT",
+        "delay_reason": "Heavy rain disrupted operations at the Hyderabad sorting hub",
+        "events": [
+          {"hours_ago": 90, "location": "Delhi Warehouse", "description": "Shipment picked up"},
+          {"hours_ago": 70, "location": "Delhi Hub", "description": "Departed origin hub"},
+          {"hours_ago": 48, "location": "Hyderabad Hub", "description": "Arrived at Hyderabad sorting hub"},
+          {"hours_ago": 30, "location": "Hyderabad Hub", "description": "Delayed - awaiting onward transport"}
+        ]
+      }
+    },
+    {
+      "id": "ORD1003", "customer_id": "CUST001", "status": "PROCESSING",
+      "total_amount": 2297, "address": "12 Lake View Road, Anna Nagar, Chennai 600040",
+      "placed_hours_ago": 5, "eta_start_in_hours": 72, "eta_end_in_hours": 96,
+      "items": [
+        {"name": "Laptop Backpack", "qty": 1, "price": 1299},
+        {"name": "Steel Water Bottle", "qty": 2, "price": 499}
+      ],
+      "payment": {"method": "CARD", "status": "PAID", "paid_hours_ago": 5},
+      "shipment": null
+    },
+    {
+      "id": "ORD1004", "customer_id": "CUST001", "status": "DELIVERED",
+      "total_amount": 899, "address": "12 Lake View Road, Anna Nagar, Chennai 600040",
+      "placed_hours_ago": 150, "eta_start_in_hours": -50, "eta_end_in_hours": -46,
+      "delivered_hours_ago": 48,
+      "items": [{"name": "Ceramic Coffee Mug Set", "qty": 1, "price": 899}],
+      "payment": {"method": "UPI", "status": "PAID", "paid_hours_ago": 150},
+      "shipment": {
+        "carrier": "SwiftShip", "tracking_number": "SS778899004", "status": "DELIVERED",
+        "events": [
+          {"hours_ago": 120, "location": "Jaipur Warehouse", "description": "Shipment picked up"},
+          {"hours_ago": 96, "location": "Jaipur Hub", "description": "Departed origin hub"},
+          {"hours_ago": 60, "location": "Chennai Hub", "description": "Arrived at Chennai sorting hub"},
+          {"hours_ago": 50, "location": "Anna Nagar Delivery Centre", "description": "Out for delivery"},
+          {"hours_ago": 48, "location": "Anna Nagar", "description": "Delivered - handed to customer"}
+        ]
+      }
+    },
+    {
+      "id": "ORD1005", "customer_id": "CUST002", "status": "SHIPPED",
+      "total_amount": 1999, "address": "44 MG Road, Pune 411001",
+      "placed_hours_ago": 20, "eta_start_in_hours": 48, "eta_end_in_hours": 72,
+      "items": [{"name": "Bluetooth Speaker", "qty": 1, "price": 1999}],
+      "payment": {"method": "COD", "status": "PENDING"},
+      "shipment": {
+        "carrier": "SwiftShip", "tracking_number": "SS778899005", "status": "SHIPPED",
+        "events": [
+          {"hours_ago": 10, "location": "Pune Warehouse", "description": "Shipment picked up"},
+          {"hours_ago": 4, "location": "Pune Hub", "description": "Departed origin hub"}
+        ]
+      }
+    },
+    {
+      "id": "ORD1006", "customer_id": "CUST002", "status": "PAYMENT_PENDING",
+      "total_amount": 4999, "address": "44 MG Road, Pune 411001",
+      "placed_hours_ago": 2, "eta_start_in_hours": null, "eta_end_in_hours": null,
+      "items": [{"name": "Smart Watch", "qty": 1, "price": 4999}],
+      "payment": {"method": "CARD", "status": "FAILED", "failure_reason": "The bank declined the transaction"},
+      "shipment": null
+    }
+  ]
+}
