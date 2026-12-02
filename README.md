@@ -61,3 +61,13 @@ set strong `JWT_SECRET`/`INTERNAL_API_KEY`, use Redis for rate limiting, and add
 - `ModuleNotFoundError: backend` -> run from the project root.
 - Streamlit says it can't reach the server -> start uvicorn first (or set `API_URL`).
 - Chroma/embedding dimension error after changing models -> delete `chroma_store/`.
+
+
+## Support operations (tickets, calls, dashboard)
+
+- **Ticketing:** the assistant creates a ticket (priority and category set automatically) when a customer asks for a human or reports a problem it cannot resolve.
+- **Agent dashboard (Streamlit):** staff sign in to view, escalate and resolve tickets, call the support phone, and delete or bulk-clean old tickets. Run it with `streamlit run frontend/app.py`, then open the "agent dashboard" page.
+- **Call notifications (Twilio):** when a ticket qualifies, the backend places a phone call to the support number, with retries, a minimum interval between calls, call logs and a dashboard fallback if the call fails. Set `CALL_PROVIDER=log` to simulate calls without Twilio. On a Twilio trial account the call plays Twilio's sample message instead of the ticket details.
+- **Voice replies:** text-to-speech for assistant replies (Edge TTS by default).
+
+Calls need `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` and `SUPPORT_PHONE` in `.env`. Never commit `.env`.
