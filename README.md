@@ -9,7 +9,7 @@ and escalates to a human by creating a support ticket.
 ```bash
 python3 -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env          # optional: add OPENAI_API_KEY for the LLM agent
+cp .env.example .env          # Windows: copy .env.example .env  (optional: add OPENAI_API_KEY for the LLM agent)
 pytest -q                     # run the tests
 uvicorn backend.main:app --reload        # terminal 1  (API: http://localhost:8000/docs)
 streamlit run frontend/app.py            # terminal 2  (UI:  http://localhost:8501)
@@ -27,7 +27,7 @@ reset it any time with `python -m backend.database.seed`.
 | Embeddings | local hashing (demo quality) | OpenAI embeddings |
 
 Security, ownership checks and confirmations are identical in both modes.
-If you add a key after running once, delete `chroma_store/` is not required (separate collections per embedding type).
+If you add a key after running once, you do not need to delete `chroma_store/` (each embedding type uses its own collection).
 
 ## Architecture
 - `backend/api` routers: auth, chat, orders, support, mock external APIs
@@ -45,6 +45,15 @@ If you add a key after running once, delete `chroma_store/` is not required (sep
 - Prompt-injection heuristics, input length/format validation, per-customer and per-IP rate limits (in-memory;
   use Redis with several workers), timeouts + retry on external APIs, friendly DB/API error messages.
 
+## Support operations (tickets, calls, dashboard)
+
+- **Ticketing:** the assistant creates a ticket (priority and category set automatically) when a customer asks for a human or reports a problem it cannot resolve.
+- **Agent dashboard (Streamlit):** staff sign in to view, escalate and resolve tickets, call the support phone, and delete or bulk-clean old tickets. Run it with `streamlit run frontend/app.py`, then open the "agent dashboard" page.
+- **Call notifications (Twilio):** when a ticket qualifies, the backend places a phone call to the support number, with retries, a minimum interval between calls, call logs and a dashboard fallback if the call fails. Set `CALL_PROVIDER=log` to simulate calls without Twilio. On a Twilio trial account the call plays Twilio's sample message instead of the ticket details.
+- **Voice replies:** text-to-speech for assistant replies (Edge TTS by default). The audio is generated while the reply is being prepared, so the voice starts together with the text.
+
+Calls need `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` and `SUPPORT_PHONE` in `.env`. Never commit `.env`.
+
 ## Sample requests
 ```bash
 TOKEN=$(curl -s -X POST localhost:8000/auth/login -H 'Content-Type: application/json' \
@@ -61,13 +70,3 @@ set strong `JWT_SECRET`/`INTERNAL_API_KEY`, use Redis for rate limiting, and add
 - `ModuleNotFoundError: backend` -> run from the project root.
 - Streamlit says it can't reach the server -> start uvicorn first (or set `API_URL`).
 - Chroma/embedding dimension error after changing models -> delete `chroma_store/`.
-
-
-## Support operations (tickets, calls, dashboard)
-
-- **Ticketing:** the assistant creates a ticket (priority and category set automatically) when a customer asks for a human or reports a problem it cannot resolve.
-- **Agent dashboard (Streamlit):** staff sign in to view, escalate and resolve tickets, call the support phone, and delete or bulk-clean old tickets. Run it with `streamlit run frontend/app.py`, then open the "agent dashboard" page.
-- **Call notifications (Twilio):** when a ticket qualifies, the backend places a phone call to the support number, with retries, a minimum interval between calls, call logs and a dashboard fallback if the call fails. Set `CALL_PROVIDER=log` to simulate calls without Twilio. On a Twilio trial account the call plays Twilio's sample message instead of the ticket details.
-- **Voice replies:** text-to-speech for assistant replies (Edge TTS by default).
-
-Calls need `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` and `SUPPORT_PHONE` in `.env`. Never commit `.env`.
