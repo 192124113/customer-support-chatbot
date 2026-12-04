@@ -186,10 +186,12 @@ def sidebar_controls() -> dict:
     }
 
 
-def render_voice_player(text: str, *, api_url: str, token: str, settings: dict,
-                        msg_id: str, autoplay: bool = False) -> None:
-    """Call after st.write(text) for an assistant message: text shows first, audio follows."""
-    import streamlit.components.v1 as components
+def prefetch_voice(text: str, *, api_url: str, token: str, settings: dict) -> None:
+    """Generate the speech now and keep it in the session cache.
+
+    Call this while the "Typing..." spinner is still showing. The player then finds the audio
+    already cached, so the text and the voice appear together instead of the voice lagging.
+    """
     import streamlit as st
 
     if not settings.get("enabled"):
@@ -198,7 +200,18 @@ def render_voice_player(text: str, *, api_url: str, token: str, settings: dict,
     key = _cache_key(text, settings["voice"])
     if key not in cache:
         cache[key] = fetch_speech(api_url, token, text, settings["voice"])
-    b64, mime = cache[key]
+
+
+def render_voice_player(text: str, *, api_url: str, token: str, settings: dict,
+                        msg_id: str, autoplay: bool = False) -> None:
+    """Call after st.write(text) for an assistant message: text shows first, audio follows."""
+    import streamlit.components.v1 as components
+    import streamlit as st
+
+    if not settings.get("enabled"):
+        return
+    prefetch_voice(text, api_url=api_url, token=token, settings=settings)  # no-op if already cached
+    b64, mime = st.session_state["voice_cache"][_cache_key(text, settings["voice"])]
     components.html(
         build_player_html(text, b64, mime, autoplay=autoplay, muted=settings["muted"], uid=msg_id),
         height=48,

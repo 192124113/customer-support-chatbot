@@ -8,7 +8,7 @@ from datetime import datetime
 import requests
 import streamlit as st
 
-from voice_player import render_voice_player, sidebar_controls
+from voice_player import prefetch_voice, render_voice_player, sidebar_controls
 
 API_URL = os.getenv("API_URL", "http://localhost:8000").rstrip("/")
 
@@ -182,6 +182,11 @@ def send(prompt: str):
             if order_hint:
                 payload["order_id"] = order_hint
             ok, data = api("POST", "/chat", json=payload)
+            if ok:
+                # Make the voice now, while "Typing..." is showing, so the audio is ready
+                # the moment the reply text appears (no lag between text and voice).
+                prefetch_voice(data["reply"], api_url=API_URL, token=st.session_state.token,
+                               settings=sidebar_controls_state())
     if not ok:
         st.session_state.messages.append({"role": "assistant", "content": f"⚠️ {data}"})
         return
